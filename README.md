@@ -71,3 +71,7 @@ Requires the PHP `pdo_sqlite` extension.
 
 - WHMCS does not officially document how to check the account owner (`isOwner()` / `owner()`). If neither is available in your WHMCS version, the panel is hidden and a message is written once per session to the Activity Log.
 - The panel was tested with a stock theme; custom themes may lay out homepage panels differently.
+
+## License
+
+[MIT](LICENSE)

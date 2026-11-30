@@ -2,6 +2,7 @@
     "name": "skyes/whmcs-supportpin",
     "description": "WHMCS addon: rotating Support PIN (dev tooling only; not needed in production)",
     "type": "project",
+    "license": "MIT",
     "require-dev": {
         "illuminate/database": "^8.0 || ^9.0 || ^10.0 || ^11.0",
         "illuminate/events": "^8.0 || ^9.0 || ^10.0 || ^11.0",
