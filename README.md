@@ -1,6 +1,6 @@
 # skyes-whmcs-supportpin
 
-A WHMCS 8 addon that gives every client account a **Support PIN**: a 6-digit code shown in the client area that rotates automatically. Support staff ask for the PIN to verify that the person calling or chatting really owns the account.
+A WHMCS 8 / 9 addon that gives every client account a **Support PIN**: a 6-digit code shown in the client area that rotates automatically. Support staff ask for the PIN to verify that the person calling or chatting really owns the account.
 
 ## Features
 
@@ -16,8 +16,8 @@ A WHMCS 8 addon that gives every client account a **Support PIN**: a 6-digit cod
 
 ## Requirements
 
-- WHMCS 8.x
-- PHP 7.4 – 8.x
+- WHMCS 8.x or 9.x (running in production on WHMCS 9)
+- PHP 7.4 – 8.x (whatever your WHMCS version supports)
 
 ## Installation
 
@@ -69,7 +69,7 @@ Requires the PHP `pdo_sqlite` extension.
 
 ## Notes
 
-- WHMCS does not officially document how to check the account owner (`isOwner()` / `owner()`). If neither is available in your WHMCS version, the panel is hidden and a message is written once per session to the Activity Log.
+- WHMCS does not officially document how to check the account owner (`isOwner()` / `owner()`). It works on WHMCS 9; if neither is available in your WHMCS version, the panel is hidden and a message is written once per session to the Activity Log.
 - The panel was tested with a stock theme; custom themes may lay out homepage panels differently.
 
 ## License
