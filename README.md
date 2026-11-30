@@ -1,73 +1,73 @@
 # skyes-whmcs-supportpin
 
-Addon WHMCS 8 untuk **Support PIN**: PIN 6 digit yang tampil di client area dan berganti otomatis, dipakai staf support untuk memverifikasi bahwa penelepon/pengirim chat benar pemilik akun.
+A WHMCS 8 addon that gives every client account a **Support PIN**: a 6-digit code shown in the client area that rotates automatically. Support staff ask for the PIN to verify that the person calling or chatting really owns the account.
 
-## Fitur
+## Features
 
-- **Panel Support PIN** di homepage client area (`clientarea.php`), dengan hitung mundur sampai PIN berganti dan reload otomatis saat PIN baru dibuat.
-- **Hanya owner akun klien** yang melihat PIN. User lain yang punya akses ke akun tersebut tidak melihatnya.
-- **PIN berganti otomatis** tiap X menit (default 15). Klien tidak bisa membuat atau me-reset PIN sendiri.
-- **Pencarian PIN di admin**:
-  - Halaman **Addons → Support PIN**: hasil berisi nama klien, perusahaan, email, status, label PIN, dan sisa waktu, dengan link ke profil klien.
-  - Kotak **pencarian global admin** (hook `IntelligentSearch`).
-- **Masa tenggang** (default 2 menit): PIN yang baru berganti masih bisa dicari dan ditandai "PIN sebelumnya", supaya pergantian di tengah percakapan tidak menggagalkan verifikasi.
-- PIN dijamin unik di antara PIN yang sedang bisa dicari.
-- Bahasa **Inggris** dan **Indonesia** (`indonesian` maupun `indonesia`).
+- **Support PIN panel** on the client area homepage (`clientarea.php`), with a countdown to the next rotation and an automatic reload when a new PIN is issued.
+- **Account owner only.** Other users with access to the client account do not see the PIN.
+- **Automatic rotation** every X minutes (default 15). Clients cannot create or reset their own PIN.
+- **Admin PIN search**:
+  - **Addons → Support PIN** page: shows client name, company, email, status, PIN label and remaining time, linked to the client profile.
+  - The admin **global search** box (`IntelligentSearch` hook).
+- **Grace period** (default 2 minutes): a PIN that has just rotated is still searchable and labelled "Previous PIN", so a rotation mid-conversation does not break verification.
+- PINs are unique among all currently searchable PINs.
+- **English** and **Indonesian** translations (`indonesian` and `indonesia` language names).
 
-## Kebutuhan
+## Requirements
 
 - WHMCS 8.x
 - PHP 7.4 – 8.x
 
-## Instalasi
+## Installation
 
-1. Unduh zip rilis (atau salin folder `modules/addons/supportpin/` dari repo ini).
-2. Extract di root WHMCS sehingga file berada di `modules/addons/supportpin/`.
-3. Admin → **System Settings → Addon Modules** → **Activate** pada *Support PIN*. Tabel `mod_supportpin` dibuat otomatis.
-4. Klik **Configure**:
+1. Download the release zip (or copy `modules/addons/supportpin/` from this repository).
+2. Extract it into your WHMCS root so the files end up in `modules/addons/supportpin/`.
+3. Admin → **System Settings → Addon Modules** → **Activate** *Support PIN*. The `mod_supportpin` table is created automatically.
+4. Click **Configure**:
    - **PIN interval (minutes)**: 1–1440, default 15.
-   - **Grace period (minutes)**: harus lebih kecil dari interval, default 2.
-   - **Access Control**: centang role admin yang boleh memakai halaman pencarian.
+   - **Grace period (minutes)**: must be shorter than the interval, default 2.
+   - **Access Control**: tick the admin roles allowed to use the search page.
 
-> Deaktivasi addon menghapus tabel `mod_supportpin`. PIN bersifat sementara, jadi tidak ada data penting yang hilang.
+> Deactivating the addon drops the `mod_supportpin` table. PINs are temporary, so no important data is lost.
 
-## Cara pakai
+## Usage
 
-1. Klien login ke client area dan melihat PIN di panel **Support PIN**.
-2. Saat menghubungi support, klien menyebutkan PIN tersebut.
-3. Staf membuka **Addons → Support PIN** (atau mengetik PIN di pencarian global admin) dan memastikan klien yang muncul sesuai.
+1. The client logs in and sees their PIN in the **Support PIN** panel.
+2. When contacting support, the client reads the PIN to the staff member.
+3. Staff open **Addons → Support PIN** (or type the PIN into the admin global search) and confirm the client shown matches.
 
-PIN hanya dibuat ulang saat owner membuka client area. PIN yang sudah lewat masa berlaku plus masa tenggang tidak akan ditemukan.
+A new PIN is only generated when the owner opens the client area. A PIN past its expiry plus the grace period is never found.
 
-## Struktur
+## Structure
 
 ```
 modules/addons/supportpin/
-├── supportpin.php        # config, activate/deactivate, halaman admin
-├── hooks.php             # panel client area, IntelligentSearch
+├── supportpin.php        # config, activate/deactivate, admin page
+├── hooks.php             # client area panel, IntelligentSearch
 ├── lib/
-│   ├── Config.php        # validasi pengaturan
-│   ├── Schema.php        # tabel mod_supportpin
-│   ├── PinService.php    # rotasi, keunikan, pencarian
-│   ├── SearchResults.php # format hasil IntelligentSearch
-│   └── Language.php      # pemilihan file bahasa
+│   ├── Config.php        # settings validation
+│   ├── Schema.php        # mod_supportpin table
+│   ├── PinService.php    # rotation, uniqueness, search
+│   ├── SearchResults.php # IntelligentSearch result format
+│   └── Language.php      # language file selection
 └── lang/                 # english, indonesian, indonesia
 ```
 
-Dokumen desain: [PRD](docs/superpowers/specs/2026-11-30-supportpin-prd.md) · [Rencana implementasi](docs/superpowers/plans/2026-11-30-supportpin.md) · [Changelog](CHANGELOG.md)
+Design docs (Indonesian): [PRD](docs/superpowers/specs/2026-11-30-supportpin-prd.md) · [Implementation plan](docs/superpowers/plans/2026-11-30-supportpin.md) · [Changelog](CHANGELOG.md)
 
-## Pengembangan
+## Development
 
-Test memakai PHPUnit + SQLite in-memory (tanpa WHMCS). Dependensi hanya untuk pengembangan; tidak diperlukan di server WHMCS.
+Tests use PHPUnit with in-memory SQLite and do not need WHMCS. Dependencies are for development only; they are not needed on the WHMCS server.
 
 ```bash
 composer install
 vendor/bin/phpunit
 ```
 
-Butuh ekstensi PHP `pdo_sqlite`.
+Requires the PHP `pdo_sqlite` extension.
 
-## Catatan
+## Notes
 
-- Cara mengecek owner akun (`isOwner()` / `owner()`) tidak terdokumentasi resmi oleh WHMCS. Jika tidak tersedia di versi WHMCS Anda, panel disembunyikan dan dicatat sekali per sesi di Activity Log.
-- Panel diuji di tema bawaan; tema custom bisa menata panel homepage berbeda.
+- WHMCS does not officially document how to check the account owner (`isOwner()` / `owner()`). If neither is available in your WHMCS version, the panel is hidden and a message is written once per session to the Activity Log.
+- The panel was tested with a stock theme; custom themes may lay out homepage panels differently.
