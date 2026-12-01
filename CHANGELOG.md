@@ -2,6 +2,13 @@
 
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/), versi mengikuti [Semantic Versioning](https://semver.org/).
 
+## [1.0.3] - 2026-12-01
+
+### Changed
+- Author addon di WHMCS menjadi "Aneryan".
+- Dokumentasi menyatakan dukungan WHMCS 8 dan 9.
+- Lisensi MIT; file `LICENSE` ikut di dalam zip addon.
+
 ## [1.0.2] - 2026-11-30
 
 ### Fixed

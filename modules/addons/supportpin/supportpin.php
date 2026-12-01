@@ -18,7 +18,7 @@ function supportpin_config()
     return [
         'name' => 'Support PIN',
         'description' => 'Rotating Support PIN shown to the account owner in the client area, searchable by staff.',
-        'version' => '1.0.2',
+        'version' => '1.0.3',
         'author' => 'Aneryan',
         'language' => 'english',
         'fields' => [
