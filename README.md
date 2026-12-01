@@ -78,4 +78,10 @@ Aneryan
 
 ## License
 
-[MIT](LICENSE) © 2026 Aneryan
+Copyright (C) 2026 Aneryan
+
+This program is free software: you can redistribute it and/or modify it under the terms of the [GNU General Public License version 3](LICENSE) as published by the Free Software Foundation.
+
+This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details.
+
+Releases up to and including v1.0.3 were published under the MIT License.
