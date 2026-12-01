@@ -2,7 +2,7 @@
 
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/), versi mengikuti [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [1.0.4] - 2026-12-01
 
 ### Changed
 - Lisensi diganti dari MIT ke GNU GPL v3.0 (GPL-3.0-only). Rilis sampai v1.0.3 tetap berlisensi MIT.
